@@ -17,14 +17,3 @@ This repository contains resources and code related to network security.
    cd Network-security
    ```
 
-## Usage
-
-Add project-specific usage instructions here.
-
-## Contributing
-
-Contributions are welcome. Please open an issue or submit a pull request.
-
-## License
-
-Add license information here.
