@@ -1,4 +1,4 @@
-# Network-security
+# Network Security Project For Phishing Data
 
 A network security project repository.
 
@@ -16,4 +16,3 @@ This repository contains resources and code related to network security.
    ```bash
    cd Network-security
    ```
-

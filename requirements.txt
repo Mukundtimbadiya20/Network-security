@@ -1,0 +1,18 @@
+setuptools
+python-dotenv
+numpy
+pandas
+scikit-learn
+pymongo
+pymongo[srv]
+certifi
+dill
+pyaml
+mlflow
+dagshub
+fastapi
+uvicorn
+python-multipart
+
+# Used at last when we want to upload on production
+# -e .  # It is referring to setup.py (It will excecute setup.py)

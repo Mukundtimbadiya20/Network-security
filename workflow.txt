@@ -1,0 +1,44 @@
+To create environment:
+python -m venv venv
+
+To activate environment:
+venv\Scripts\activate
+
+
+Project structure:
+/Network_Data:
+/newtorksecurity: actual project
+  /cloud:
+  /components:
+  /constants:
+  /entity:
+  /exception:
+  /logging:
+  /pipeline:
+  /utils:
+/notebook: keeps all the jupyter notebook
+requirements.txt: contains all the dependancy
+
+__init__ => this is use to use that folder as package in python
+
+workflow:
+1. setup the project structure
+2. upload csv data file into cloud database which is mongodb in this case
+3. setup config for data ingestion
+4. perform data ingestion
+5. setup config for data validation
+6. perform data validation
+7. setup data transformation
+8. perform data transformation
+9. setup model trainer
+10. perform model trainer
+11. working with mlflow
+12. writing model training pipeline from where execution is going to start
+13. add fastapi endpoint
+14. uploading final_model and artifact folder to aws s3 bucket (not working because of not implementation of s3 bucket online)
+15. setup Dockerfile and .github/workflows/main.yml file
+16. add continuous delivery related details in main.yml file (not implemented)
+17. add continuous deployment related details in main.yml file (not implemented)
+
+To run fastapi server:
+uvicorn app:app --reload
