@@ -8,8 +8,7 @@ from networksecurity.utils import load_object
 from fastapi.templating import Jinja2Templates
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, File, UploadFile, Request
-from fastapi.responses import Response
-from starlette.responses import RedirectResponse
+from fastapi.responses import FileResponse, Response
 from uvicorn import run as app_run
 
 # Load environment variables from .env file
@@ -48,10 +47,27 @@ templates = Jinja2Templates(directory="./templates")
 
 # Root endpoint that redirects to FastAPI documentation
 @app.get("/", tags=["auth"])
-async def index():
-    """Redirect to FastAPI auto-generated documentation at /docs"""
-    logging.info("Root endpoint accessed, redirecting to /docs")
-    return RedirectResponse(url="/docs")
+async def index(request: Request):
+    """Render the CSV prediction page."""
+    logging.info("Root endpoint accessed, rendering prediction page")
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={"request": request},
+    )
+
+
+@app.get("/sample.csv", include_in_schema=False)
+async def sample_csv():
+    """Download the bundled CSV used as a prediction example."""
+    sample_path = os.path.join("prediction", "test.csv")
+    if not os.path.isfile(sample_path):
+        raise FileNotFoundError(f"Sample CSV not found: {sample_path}")
+    return FileResponse(
+        path=sample_path,
+        media_type="text/csv",
+        filename="test.csv",
+    )
 
 
 # Endpoint to trigger the training pipeline
@@ -103,7 +119,9 @@ async def predict_route(request: Request, file: UploadFile):
         table_html = df.to_html(classes="table table-striped")
         logging.info("Returning HTML response with prediction results")
         return templates.TemplateResponse(
-            "table.html", {"request": request, "table": table_html}
+            request=request,
+            name="table.html",
+            context={"request": request, "table": table_html},
         )
 
     except Exception as e:

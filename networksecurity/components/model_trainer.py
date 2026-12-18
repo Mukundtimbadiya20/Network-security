@@ -28,8 +28,6 @@ from sklearn.ensemble import (
 from networksecurity.constants.training_pipline import MODEL_PARAMS
 import dagshub
 
-dagshub.init(repo_owner="jpviradiya", repo_name="NetworkSecurity", mlflow=True)
-
 
 class ModelTrainer:
     def __init__(
@@ -45,6 +43,8 @@ class ModelTrainer:
 
     # ! tracking the experiment of mlfow with dagshub
     def track_model(self, model_file_path, classification_metrics):
+        dagshub.init(repo_owner="jpviradiya", repo_name="NetworkSecurity", mlflow=True)
+
         with mlflow.start_run():
             accuracy = classification_metrics.accuracy
             f1_score = classification_metrics.f1_score
